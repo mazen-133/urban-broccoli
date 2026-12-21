@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Urban Broccoli | Free Open-Source Web Utilities</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Broccoli Web Utilities</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
@@ -12,25 +12,40 @@
     <p>Lightweight, fast, and 100% client-side open-source developer tools.</p>
   </header>
 
-  <main class="container">
+  <main>
+    <!-- Tool 1: LLM Token & Cost Estimator -->
     <section class="card">
-      <h2>JSON Formatter & Validator</h2>
-      <textarea id="json-input" placeholder='Paste raw JSON here, e.g. {"name":"Mazen","status":"active"}'></textarea>
+      <h2>LLM Token &amp; Claude Cost Estimator</h2>
+      <textarea id="token-input" rows="5" placeholder="Paste your prompt or text here to estimate tokens and Claude API input cost..."></textarea>
+      <div class="stats-grid" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; margin-top:12px;">
+        <div class="stat-box"><strong>Characters:</strong> <span id="char-count">0</span></div>
+        <div class="stat-box"><strong>Words:</strong> <span id="word-count">0</span></div>
+        <div class="stat-box"><strong>Est. Tokens:</strong> <span id="token-count">0</span></div>
+        <div class="stat-box"><strong>Sonnet Cost:</strong> $<span id="sonnet-cost">0.00000</span></div>
+      </div>
+    </section>
+
+    <!-- Tool 2: JSON Formatter -->
+    <section class="card">
+      <h2>JSON Formatter &amp; Validator</h2>
+      <textarea id="json-input" rows="6" placeholder='Paste raw JSON here, e.g. {"name":"Mazen","status":"active"}'></textarea>
       <div class="actions">
-        <button onclick="formatJSON()">Format JSON</button>
-        <button class="secondary" onclick="minifyJSON()">Minify</button>
+        <button id="format-json">Format JSON</button>
+        <button id="minify-json" class="secondary">Minify</button>
       </div>
       <p id="json-status" class="status"></p>
     </section>
 
+    <!-- Tool 3: Password Generator -->
     <section class="card">
       <h2>Secure Password Generator</h2>
-      <div class="output-box">
-        <input type="text" id="password-output" readonly value="Click Generate">
-        <button onclick="generatePassword()">Generate</button>
+      <div class="output-row">
+        <input type="text" id="password-output" readonly />
+        <button id="generate-pass">Generate</button>
       </div>
-      <label class="range-label">Length: <span id="len-val">16</span>
-        <input type="range" id="pass-length" min="8" max="32" value="16" oninput="document.getElementById('len-val').textContent=this.value">
+      <label class="range-label">
+        Length: <span id="length-val">16</span>
+        <input type="range" id="pass-length" min="8" max="32" value="16" />
       </label>
     </section>
   </main>
@@ -38,6 +53,7 @@
   <footer>
     <p>Open Source under MIT License | Hosted on GitHub Pages</p>
   </footer>
+
   <script src="app.js"></script>
 </body>
 </html>
