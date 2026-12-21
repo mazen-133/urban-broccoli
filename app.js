@@ -1,4 +1,58 @@
-// 1. LLM Token & Claude Cost Estimator
+// 1. Story & Text Analyzer
+const storyInput = document.getElementById("story-input");
+const storyWords = document.getElementById("story-words");
+const storyParas = document.getElementById("story-paras");
+const storyTime = document.getElementById("story-time");
+
+function updateStoryStats() {
+  const text = storyInput.value.trim();
+  const words = text ? text.split(/\s+/).length : 0;
+  const paras = text ? text.split(/\n+/).filter(p => p.trim().length > 0).length : 0;
+  const minutes = words === 0 ? 0 : Math.max(1, Math.ceil(words / 200));
+
+  storyWords.textContent = words;
+  storyParas.textContent = paras;
+  storyTime.textContent = minutes + " min";
+}
+
+storyInput.addEventListener("input", updateStoryStats);
+
+document.getElementById("copy-story").addEventListener("click", () => {
+  if (!storyInput.value.trim()) return;
+  navigator.clipboard.writeText(storyInput.value.trim());
+  const btn = document.getElementById("copy-story");
+  btn.textContent = "Copied!";
+  setTimeout(() => (btn.textContent = "Copy Clean Text"), 1500);
+});
+
+document.getElementById("clear-story").addEventListener("click", () => {
+  storyInput.value = "";
+  updateStoryStats();
+});
+
+// 2. Instant QR Code Generator
+const qrInput = document.getElementById("qr-input");
+const qrResult = document.getElementById("qr-result");
+const qrImage = document.getElementById("qr-image");
+const downloadQr = document.getElementById("download-qr");
+
+document.getElementById("generate-qr").addEventListener("click", async () => {
+  const data = qrInput.value.trim();
+  if (!data) return;
+  const apiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(data)}`;
+  qrImage.src = apiUrl;
+  qrResult.style.display = "block";
+
+  try {
+    const res = await fetch(apiUrl);
+    const blob = await res.blob();
+    downloadQr.href = URL.createObjectURL(blob);
+  } catch {
+    downloadQr.href = apiUrl;
+  }
+});
+
+// 3. LLM Token & Claude Cost Estimator
 const tokenInput = document.getElementById("token-input");
 const charCount = document.getElementById("char-count");
 const wordCount = document.getElementById("word-count");
@@ -9,11 +63,9 @@ function updateTokenStats() {
   const text = tokenInput.value;
   const chars = text.length;
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-  // Estimate ~4 chars per token for English, ~2 chars for non-ASCII/Arabic
   const nonAscii = (text.match(/[^\x00-\x7F]/g) || []).length;
   const ascii = chars - nonAscii;
   const estTokens = Math.ceil(ascii / 4 + nonAscii / 2);
-  // Claude Sonnet input rate (~$3.00 per 1M tokens)
   const cost = (estTokens / 1_000_000) * 3.0;
 
   charCount.textContent = chars;
@@ -24,7 +76,7 @@ function updateTokenStats() {
 
 tokenInput.addEventListener("input", updateTokenStats);
 
-// 2. JSON Formatter & Validator
+// 4. JSON Formatter & Validator
 const jsonInput = document.getElementById("json-input");
 const jsonStatus = document.getElementById("json-status");
 
@@ -52,7 +104,7 @@ document.getElementById("minify-json").addEventListener("click", () => {
   }
 });
 
-// 3. Secure Password Generator
+// 5. Secure Password Generator
 const passOutput = document.getElementById("password-output");
 const passLength = document.getElementById("pass-length");
 const lengthVal = document.getElementById("length-val");
