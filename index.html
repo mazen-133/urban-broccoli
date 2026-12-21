@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Broccoli | Free Open-Source Web Utilities</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Urban Broccoli Web Utilities</h1>
+    <p>Lightweight, fast, and 100% client-side open-source developer tools.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>JSON Formatter & Validator</h2>
+      <textarea id="json-input" placeholder='Paste raw JSON here, e.g. {"name":"Mazen","status":"active"}'></textarea>
+      <div class="actions">
+        <button onclick="formatJSON()">Format JSON</button>
+        <button class="secondary" onclick="minifyJSON()">Minify</button>
+      </div>
+      <p id="json-status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Secure Password Generator</h2>
+      <div class="output-box">
+        <input type="text" id="password-output" readonly value="Click Generate">
+        <button onclick="generatePassword()">Generate</button>
+      </div>
+      <label class="range-label">Length: <span id="len-val">16</span>
+        <input type="range" id="pass-length" min="8" max="32" value="16" oninput="document.getElementById('len-val').textContent=this.value">
+      </label>
+    </section>
+  </main>
+
+  <footer>
+    <p>Open Source under MIT License | Hosted on GitHub Pages</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
