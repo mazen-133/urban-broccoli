@@ -9,14 +9,44 @@
 <body>
   <header>
     <h1>Urban Broccoli Web Utilities</h1>
-    <p>Lightweight, fast, and 100% client-side open-source developer tools.</p>
+    <p>Lightweight, fast, and 100% client-side open-source developer &amp; writer tools.</p>
   </header>
 
   <main>
-    <!-- Tool 1: LLM Token & Cost Estimator -->
+    <!-- Tool 1: Story & Text Analyzer -->
+    <section class="card">
+      <h2>Story &amp; Text Analyzer</h2>
+      <textarea id="story-input" rows="5" placeholder="Paste your story chapter, article, or notes here..."></textarea>
+      <div class="stats-grid" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:12px;">
+        <div class="stat-box"><strong>Words:</strong> <span id="story-words">0</span></div>
+        <div class="stat-box"><strong>Paragraphs:</strong> <span id="story-paras">0</span></div>
+        <div class="stat-box"><strong>Read Time:</strong> <span id="story-time">0 min</span></div>
+      </div>
+      <div class="actions" style="margin-top:12px;">
+        <button id="copy-story">Copy Clean Text</button>
+        <button id="clear-story" class="secondary">Clear</button>
+      </div>
+    </section>
+
+    <!-- Tool 2: QR Code Generator -->
+    <section class="card">
+      <h2>Instant QR Code Generator</h2>
+      <div class="output-row">
+        <input type="text" id="qr-input" placeholder="Enter URL or text (e.g. https://mazen-133.github.io/urban-broccoli/)" />
+        <button id="generate-qr">Generate QR</button>
+      </div>
+      <div id="qr-result" style="display:none; text-align:center; margin-top:16px;">
+        <img id="qr-image" alt="Generated QR Code" style="background:#fff; padding:10px; border-radius:10px; max-width:200px;" />
+        <div style="margin-top:10px;">
+          <a id="download-qr" download="qrcode.png" style="color:#38bdf8; text-decoration:underline; font-weight:bold; cursor:pointer;">Download QR Image</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tool 3: LLM Token & Cost Estimator -->
     <section class="card">
       <h2>LLM Token &amp; Claude Cost Estimator</h2>
-      <textarea id="token-input" rows="5" placeholder="Paste your prompt or text here to estimate tokens and Claude API input cost..."></textarea>
+      <textarea id="token-input" rows="4" placeholder="Paste your prompt or text here to estimate tokens and Claude API input cost..."></textarea>
       <div class="stats-grid" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; margin-top:12px;">
         <div class="stat-box"><strong>Characters:</strong> <span id="char-count">0</span></div>
         <div class="stat-box"><strong>Words:</strong> <span id="word-count">0</span></div>
@@ -25,10 +55,10 @@
       </div>
     </section>
 
-    <!-- Tool 2: JSON Formatter -->
+    <!-- Tool 4: JSON Formatter -->
     <section class="card">
       <h2>JSON Formatter &amp; Validator</h2>
-      <textarea id="json-input" rows="6" placeholder='Paste raw JSON here, e.g. {"name":"Mazen","status":"active"}'></textarea>
+      <textarea id="json-input" rows="5" placeholder='Paste raw JSON here, e.g. {"name":"Mazen","status":"active"}'></textarea>
       <div class="actions">
         <button id="format-json">Format JSON</button>
         <button id="minify-json" class="secondary">Minify</button>
@@ -36,7 +66,7 @@
       <p id="json-status" class="status"></p>
     </section>
 
-    <!-- Tool 3: Password Generator -->
+    <!-- Tool 5: Password Generator -->
     <section class="card">
       <h2>Secure Password Generator</h2>
       <div class="output-row">
