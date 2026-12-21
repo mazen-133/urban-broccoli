@@ -1,87 +1,141 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Urban Broccoli Web Utilities</title>
+  <title>Urban Broccoli | Web Utilities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>Urban Broccoli Web Utilities</h1>
-    <p>Lightweight, fast, and 100% client-side open-source developer &amp; writer tools.</p>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">UB</div>
+      <div>
+        <h1 data-i18n="siteTitle">Urban Broccoli</h1>
+        <p data-i18n="siteSubtitle">Fast, private, open-source utilities for developers &amp; writers</p>
+      </div>
+    </div>
+    <button id="lang-toggle" class="lang-btn" aria-label="Switch Language">العربية</button>
   </header>
 
-  <main>
+  <nav class="quick-nav">
+    <a href="#tool-story" data-i18n="navStory">Story Analyzer</a>
+    <a href="#tool-qr" data-i18n="navQr">QR Generator</a>
+    <a href="#tool-token" data-i18n="navToken">Claude Tokens</a>
+    <a href="#tool-json" data-i18n="navJson">JSON Formatter</a>
+    <a href="#tool-pass" data-i18n="navPass">Password Gen</a>
+  </nav>
+
+  <main class="grid-container">
     <!-- Tool 1: Story & Text Analyzer -->
-    <section class="card">
-      <h2>Story &amp; Text Analyzer</h2>
-      <textarea id="story-input" rows="5" placeholder="Paste your story chapter, article, or notes here..."></textarea>
-      <div class="stats-grid" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:12px;">
-        <div class="stat-box"><strong>Words:</strong> <span id="story-words">0</span></div>
-        <div class="stat-box"><strong>Paragraphs:</strong> <span id="story-paras">0</span></div>
-        <div class="stat-box"><strong>Read Time:</strong> <span id="story-time">0 min</span></div>
+    <section id="tool-story" class="card">
+      <div class="card-header">
+        <span class="tag" data-i18n="tagWriting">Writing</span>
+        <h2 data-i18n="storyTitle">Story &amp; Text Analyzer</h2>
       </div>
-      <div class="actions" style="margin-top:12px;">
-        <button id="copy-story">Copy Clean Text</button>
-        <button id="clear-story" class="secondary">Clear</button>
+      <textarea id="story-input" rows="5" data-i18n-placeholder="storyPlaceholder" placeholder="Paste your story chapter, article, or notes here..."></textarea>
+      <div class="stats-grid cols-3">
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="wordsLabel">Words</span>
+          <strong id="story-words">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="parasLabel">Paragraphs</span>
+          <strong id="story-paras">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="readTimeLabel">Read Time</span>
+          <strong id="story-time">0 min</strong>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="copy-story" class="btn primary" data-i18n="copyBtn">Copy Clean Text</button>
+        <button id="clear-story" class="btn secondary" data-i18n="clearBtn">Clear</button>
       </div>
     </section>
 
     <!-- Tool 2: QR Code Generator -->
-    <section class="card">
-      <h2>Instant QR Code Generator</h2>
-      <div class="output-row">
-        <input type="text" id="qr-input" placeholder="Enter URL or text (e.g. https://mazen-133.github.io/urban-broccoli/)" />
-        <button id="generate-qr">Generate QR</button>
+    <section id="tool-qr" class="card">
+      <div class="card-header">
+        <span class="tag" data-i18n="tagUtility">Utility</span>
+        <h2 data-i18n="qrTitle">Instant QR Code Generator</h2>
       </div>
-      <div id="qr-result" style="display:none; text-align:center; margin-top:16px;">
-        <img id="qr-image" alt="Generated QR Code" style="background:#fff; padding:10px; border-radius:10px; max-width:200px;" />
-        <div style="margin-top:10px;">
-          <a id="download-qr" download="qrcode.png" style="color:#38bdf8; text-decoration:underline; font-weight:bold; cursor:pointer;">Download QR Image</a>
-        </div>
+      <div class="input-row">
+        <input type="text" id="qr-input" data-i18n-placeholder="qrPlaceholder" placeholder="Enter URL or text..." />
+        <button id="generate-qr" class="btn primary" data-i18n="generateQrBtn">Generate</button>
+      </div>
+      <div id="qr-result" class="qr-box hidden">
+        <img id="qr-image" alt="Generated QR Code" />
+        <a id="download-qr" download="qrcode.png" class="download-link" data-i18n="downloadQrBtn">Download QR Image</a>
       </div>
     </section>
 
     <!-- Tool 3: LLM Token & Cost Estimator -->
-    <section class="card">
-      <h2>LLM Token &amp; Claude Cost Estimator</h2>
-      <textarea id="token-input" rows="4" placeholder="Paste your prompt or text here to estimate tokens and Claude API input cost..."></textarea>
-      <div class="stats-grid" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; margin-top:12px;">
-        <div class="stat-box"><strong>Characters:</strong> <span id="char-count">0</span></div>
-        <div class="stat-box"><strong>Words:</strong> <span id="word-count">0</span></div>
-        <div class="stat-box"><strong>Est. Tokens:</strong> <span id="token-count">0</span></div>
-        <div class="stat-box"><strong>Sonnet Cost:</strong> $<span id="sonnet-cost">0.00000</span></div>
+    <section id="tool-token" class="card">
+      <div class="card-header">
+        <span class="tag" data-i18n="tagAi">AI &amp; LLM</span>
+        <h2 data-i18n="tokenTitle">LLM Token &amp; Claude Cost Estimator</h2>
+      </div>
+      <textarea id="token-input" rows="4" data-i18n-placeholder="tokenPlaceholder" placeholder="Paste your prompt or text to estimate tokens & Claude cost..."></textarea>
+      <div class="stats-grid cols-2">
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="charsLabel">Characters</span>
+          <strong id="char-count">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="wordsLabel">Words</span>
+          <strong id="word-count">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="tokensLabel">Est. Tokens</span>
+          <strong id="token-count">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="costLabel">Sonnet Cost</span>
+          <strong>$<span id="sonnet-cost">0.00000</span></strong>
+        </div>
       </div>
     </section>
 
     <!-- Tool 4: JSON Formatter -->
-    <section class="card">
-      <h2>JSON Formatter &amp; Validator</h2>
-      <textarea id="json-input" rows="5" placeholder='Paste raw JSON here, e.g. {"name":"Mazen","status":"active"}'></textarea>
+    <section id="tool-json" class="card">
+      <div class="card-header">
+        <span class="tag" data-i18n="tagDev">Developer</span>
+        <h2 data-i18n="jsonTitle">JSON Formatter &amp; Validator</h2>
+      </div>
+      <textarea id="json-input" rows="5" data-i18n-placeholder="jsonPlaceholder" placeholder='Paste raw JSON here, e.g. {"name":"Mazen","status":"active"}'></textarea>
       <div class="actions">
-        <button id="format-json">Format JSON</button>
-        <button id="minify-json" class="secondary">Minify</button>
+        <button id="format-json" class="btn primary" data-i18n="formatBtn">Format JSON</button>
+        <button id="minify-json" class="btn secondary" data-i18n="minifyBtn">Minify</button>
       </div>
       <p id="json-status" class="status"></p>
     </section>
 
     <!-- Tool 5: Password Generator -->
-    <section class="card">
-      <h2>Secure Password Generator</h2>
-      <div class="output-row">
+    <section id="tool-pass" class="card full-span">
+      <div class="card-header">
+        <span class="tag" data-i18n="tagSecurity">Security</span>
+        <h2 data-i18n="passTitle">Secure Password Generator</h2>
+      </div>
+      <div class="input-row">
         <input type="text" id="password-output" readonly />
-        <button id="generate-pass">Generate</button>
+        <button id="copy-pass" class="btn secondary" data-i18n="copyShortBtn">Copy</button>
+        <button id="generate-pass" class="btn primary" data-i18n="generatePassBtn">New</button>
       </div>
       <label class="range-label">
-        Length: <span id="length-val">16</span>
+        <span data-i18n="lengthLabel">Password Length:</span> <strong id="length-val">16</strong>
         <input type="range" id="pass-length" min="8" max="32" value="16" />
       </label>
     </section>
   </main>
 
   <footer>
-    <p>Open Source under MIT License | Hosted on GitHub Pages</p>
+    <p data-i18n="footerText">Open Source under MIT License • 100% Client-Side Privacy</p>
   </footer>
 
   <script src="app.js"></script>
