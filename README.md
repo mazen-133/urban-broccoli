@@ -1,68 +1,46 @@
-# Urban Broccoli Web Utilities
+# 🥦 urban-broccoli
 
-A collection of free, lightweight, open-source web tools designed for speed, privacy, and accessibility. All processing happens locally in the browser with zero backend tracking.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
+[![Zero Telemetry](https://img.shields.io/badge/Privacy-100%25%20Client--Side-success)](#privacy--architecture)
 
-# Urban Broccoli — AI Prompt Lab & Logic Flowchart Engine
-
-[English](#english) | [العربية](#العربية)
-
----
-
-## English
-
-**Urban Broccoli** is a lightweight, zero-dependency web engineering suite built for developers, prompt engineers, and system architects. It runs directly in the browser using native HTML5 Canvas and vanilla JavaScript.
-
-### Core Modules
-
-1. **Prompt Architect & Version Diff Tester**
-   - **Structured Prompt Builder:** Organizes system roles, task contexts, and output constraints cleanly.
-   - **Live Token & Cost Estimator:** Calculates real-time character count, word count, approximate LLM token usage, and estimated API cost.
-   - **Line-by-Line Version Diffing:** Captures prompt snapshots and highlights additions (`+`) and deletions (`-`) visually to help iterate on AI instructions systematically.
-
-2. **Logic-to-Flowchart Interactive Engine**
-   - **Text-to-Diagram Parser:** Converts plain-text algorithmic steps into visual flowcharts automatically (lines ending with `?` or `؟` render as conditional decision diamonds).
-   - **Interactive Canvas Manipulation:** Drag and rearrange nodes freely on an HTML5 Canvas grid.
-   - **Multi-Format Export:** Export diagrams instantly as high-resolution `PNG` images or structured `JSON` graphs.
-
-### Roadmap
-- [x] Structured Prompt Builder & Live Token Telemetry
-- [x] Line-by-Line Prompt Diff Engine
-- [x] Interactive Logic-to-Flowchart Canvas with PNG/JSON Export
-- [ ] Smart JSON Schema & Regex Sandbox Validator
-- [ ] WCAG Color Contrast & CSS Variable Generator
+**urban-broccoli** is a fast, open-source, privacy-first collection of essential developer utilities running **100% client-side** in the browser. Built to eliminate the need for ad-heavy, tracking-bloated online tools when formatting data, debugging tokens, or testing expressions.
 
 ---
 
-## العربية
+## ✨ Core Utilities Included
 
-**Urban Broccoli** هي حزمة أدوات هندسية تفاعلية خفيفة تعمل مباشرة على المتصفح بدون أي مكتبات خارجية معقدة، صُممت لمساعدة المطورين ومهندسي الأوامر (Prompt Engineers) ومصممي الأنظمة.
+1. **JSON / YAML Formatter & Validator**
+   - Instantly prettify, minify, and validate JSON or YAML payloads with clear syntax error line detection and one-click conversion between formats.
+2. **Live Regex Tester & Debugger**
+   - Real-time regular expression matching with capture group highlighting, flag toggles (`g`, `i`, `m`, `s`), and common developer presets.
+3. **Client-Side JWT Decoder & Inspector**
+   - Safely inspect JSON Web Token headers, payloads, and expiration timestamps locally—ensuring sensitive auth tokens never leave your machine.
+4. **Side-by-Side Code & Text Diff Checker**
+   - Compare two snippets of code or configuration files with line-by-line highlighting for additions, deletions, and modifications.
+5. **Encoding & Cryptographic Hash Suite**
+   - Instant Base64/URL encoding and decoding, alongside local cryptographic hash generation (`SHA-256`, `SHA-512`, `MD5`) via the Web Crypto API.
+6. **Cron Expression Parser & Generator**
+   - Translate complex cron schedules into human-readable descriptions and preview upcoming execution timestamps.
 
-### الأدوات المتوفرة حالياً
+---
 
-1. **مختبر هندسة الأوامر ومقارنة النسخ (Prompt Architect & Diff Tester)**
-   - **بناء الأوامر المنظمة:** تقسيم الأمر إلى دور النظام (Role)، السياق والمهمة (Task)، والقيود وصيغة المخرج (Constraints).
-   - **حساب التوكنز والتكلفة الفوري:** قياس عدد الأحرف والكلمات والتوكنز التقديرية وتكلفة الطلب بشكل لحظي أثناء الكتابة.
-   - **مقارنة الفروقات بين النسخ (Diff View):** حفظ لقطات مرجعية للأوامر وعرض الإضافات والحذوفات بالألوان لتطوير دقة النتائج.
+## 🔒 Privacy & Architecture
 
-2. **محول المنطق إلى مخططات تدفق تفاعلية (Logic-to-Flowchart Engine)**
-   - **تحويل النص إلى مخطط:** كتابة خطوات الخوارزمية كنص بسيط وتحويلها تلقائياً إلى مخطط تدفق بصري (الأسطر المنتهية بعلامة استفهام `?` أو `؟` تتحول تلقائياً إلى عقدة قرار شرطية).
-   - **لوحة تفاعلية قابلة للسحب:** إمكانية سحب العُقد وإعادة ترتيبها بحرية على لوحة `HTML5 Canvas`.
-   - **تصدير متعدد الصيغ:** حفظ المخطط كصورة `PNG` أو تصدير بياناته البرمجية بصيغة `JSON`.
+- **Zero Server Processing:** All parsing, decoding, and hashing happen directly in your browser's memory.
+- **No Tracking or Ads:** Completely free of analytics scripts, cookies, or third-party trackers.
+- **Offline Ready:** Works seamlessly without an active internet connection once loaded.
 
-### خارطة التطوير القادمة (Roadmap)
-- [x] مختبر هندسة الأوامر وحساب التوكنز
-- [x] محرك مقارنة نسخ الأوامر (Diff Engine)
-- [x] محول الخوارزميات إلى مخططات تفاعلية وتصديرها
-- [ ] مدقق ومصلح الـ JSON والتعابير النمطية (Regex Sandbox)
-- [ ] مولد لوحات الألوان وفاحص التباين البصري (WCAG)
+---
 
-## Features
-- **JSON Formatter & Validator:** Instantly format, indent, or minify raw JSON payloads with real-time syntax error detection.
-- **Cryptographic Password Generator:** Uses the Web Crypto API (`crypto.getRandomValues`) to generate secure passwords locally.
-- **Zero Dependencies:** Built with pure HTML5, CSS3, and Vanilla JavaScript.
+## 🚀 Quick Start (Local Development)
 
-## Usage
-Open `index.html` in any modern web browser or access the live deployment via GitHub Pages.
+```bash
+# Clone the repository
+git clone [https://github.com/YOUR_USERNAME/urban-broccoli.git](https://github.com/YOUR_USERNAME/urban-broccoli.git)
 
-## License
-Distributed under the MIT License. See `LICENSE` for more information.
+# Navigate into the project directory
+cd urban-broccoli
+
+# Open index.html directly in your browser or serve locally
+npx serve .
