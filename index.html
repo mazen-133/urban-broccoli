@@ -1,341 +1,213 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Urban Broccoli | Dev & AI Engineering Suite</title>
-  <style>
-    :root {
-      --bg: #0d1117;
-      --panel: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #2ea043;
-      --accent-hover: #3fb950;
-      --blue: #58a6ff;
-      --add-bg: rgba(46, 160, 67, 0.18);
-      --del-bg: rgba(248, 81, 73, 0.18);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 20px; line-height: 1.6; }
-    .container { max-width: 1100px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
-    h1 { font-size: 1.5rem; color: var(--accent-hover); }
-    .tabs { display: flex; gap: 10px; }
-    .tab-btn { background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .tool-section { display: none; }
-    .tool-section.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    textarea, input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.92rem; margin-bottom: 12px; }
-    textarea:focus, input:focus { outline: none; border-color: var(--blue); }
-    .btn { background: var(--accent); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-secondary { background: #21262d; border: 1px solid var(--border); color: var(--text); }
-    .stats-bar { display: flex; gap: 16px; flex-wrap: wrap; background: var(--bg); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.88rem; margin-bottom: 12px; }
-    .diff-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-family: monospace; white-space: pre-wrap; max-height: 260px; overflow-y: auto; direction: ltr; text-align: left; }
-    .diff-add { background: var(--add-bg); color: #7ee787; display: block; padding: 2px 6px; }
-    .diff-del { background: var(--del-bg); color: #ffa198; display: block; padding: 2px 6px; }
-    .diff-same { color: var(--muted); display: block; padding: 2px 6px; }
-    #flowchart-canvas { width: 100%; height: 460px; background: #090c10; border: 1px solid var(--border); border-radius: 10px; cursor: grab; display: block; }
-  </style>
+  <title>urban-broccoli — Developer Utilities Hub</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="container">
-  <header>
-    <div>
-      <h1>Urban Broccoli — مختبر أدوات الذكاء الاصطناعي والهندسة</h1>
-      <p style="color:var(--muted);font-size:0.88rem;">أدوات تفاعلية لهندسة الأوامر وتوليد المخططات المنطقية</p>
-    </div>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTool('prompt-lab', this)">1. مختبر هندسة الأوامر</button>
-      <button class="tab-btn" onclick="switchTool('flow-engine', this)">2. محول المنطق لمخططات</button>
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="logo">🥦</span>
+        <div>
+          <h1>urban-broccoli</h1>
+          <p class="subtitle">100% Client-Side • Zero Telemetry • Open Source</p>
+        </div>
+      </div>
+      <a href="https://github.com/mazen-133/urban-broccoli" target="_blank" rel="noopener" class="github-btn">
+        GitHub Repo ↗
+      </a>
     </div>
   </header>
 
-  <!-- الأداة 1: مختبر هندسة الأوامر وحساب التوكنز ومقارنة النسخ -->
-  <section id="prompt-lab" class="tool-section active">
-    <div class="grid-2">
-      <div class="card">
-        <h3 style="margin-bottom:12px;">بناء الأمر (Structured Prompt)</h3>
-        <label>الدور (System Role)</label>
-        <input type="text" id="p-role" placeholder="مثال: مهندس برمجيات خبير في تحسين الأداء..." oninput="buildPrompt()" />
-        <label>المهمة والسياق (Task & Context)</label>
-        <textarea id="p-task" rows="4" placeholder="اكتب تفاصيل المطلوب بدقة..." oninput="buildPrompt()"></textarea>
-        <label>القيود وصيغة المخرج (Constraints & Output Format)</label>
-        <textarea id="p-constraints" rows="3" placeholder="مثال: أجب بصيغة JSON فقط بدون مقدمات..." oninput="buildPrompt()"></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn" onclick="savePromptSnapshot()">حفظ نسخة للمقارنة (Snapshot)</button>
-          <button class="btn btn-secondary" onclick="copyFinalPrompt()">نسخ الأمر النهائي</button>
-        </div>
-      </div>
+  <main class="container">
+    <nav class="tabs" role="tablist" aria-label="Developer Utilities">
+      <button class="tab-btn active" data-tab="json">1. JSON Formatter</button>
+      <button class="tab-btn" data-tab="regex">2. Regex Tester</button>
+      <button class="tab-btn" data-tab="jwt">3. JWT Decoder</button>
+      <button class="tab-btn" data-tab="diff">4. Diff Checker</button>
+      <button class="tab-btn" data-tab="crypto">5. Encode & Hash</button>
+      <button class="tab-btn" data-tab="cron">6. Cron Parser</button>
+    </nav>
 
-      <div class="card">
-        <h3 style="margin-bottom:12px;">المعاينة الحية وتحليل التوكنز (Live Telemetry)</h3>
-        <div class="stats-bar">
-          <span>الأحرف: <strong id="stat-chars">0</strong></span>
-          <span>الكلمات: <strong id="stat-words">0</strong></span>
-          <span>التوكنز التقديرية: <strong id="stat-tokens" style="color:var(--blue);">0</strong></span>
-          <span>التكلفة التقديرية: <strong id="stat-cost" style="color:var(--accent-hover);">$0.0000</strong></span>
+    <!-- 1. JSON Formatter & Validator -->
+    <section id="tab-json" class="tool-panel active">
+      <div class="panel-header">
+        <h2>JSON Formatter & Validator</h2>
+        <div class="actions">
+          <button id="json-format-btn" class="btn primary">Prettify (2 Spaces)</button>
+          <button id="json-minify-btn" class="btn">Minify</button>
+          <button id="json-copy-btn" class="btn">Copy Output</button>
+          <button id="json-clear-btn" class="btn danger">Clear</button>
         </div>
-        <label>الأمر المجمّع النهائي:</label>
-        <textarea id="p-output" rows="9" readonly></textarea>
       </div>
+      <div id="json-status" class="status-bar">Ready to validate JSON payload.</div>
+      <div class="grid-2">
+        <div class="field-group">
+          <label for="json-input">Raw JSON Input</label>
+          <textarea id="json-input" placeholder='{"project": "urban-broccoli", "clientSide": true, "tools": 6}'></textarea>
+        </div>
+        <div class="field-group">
+          <label for="json-output">Formatted Output</label>
+          <textarea id="json-output" readonly placeholder="Formatted JSON will appear here..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Live Regex Tester -->
+    <section id="tab-regex" class="tool-panel">
+      <div class="panel-header">
+        <h2>Live Regex Tester & Debugger</h2>
+        <div class="actions">
+          <button id="regex-sample-btn" class="btn">Load Email Sample</button>
+        </div>
+      </div>
+      <div class="regex-bar">
+        <span class="slash">/</span>
+        <input type="text" id="regex-pattern" placeholder="Enter regex pattern e.g. [a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" />
+        <span class="slash">/</span>
+        <input type="text" id="regex-flags" value="g" maxlength="6" placeholder="flags" aria-label="Regex Flags" />
+      </div>
+      <div id="regex-status" class="status-bar">0 matches found.</div>
+      <div class="grid-2">
+        <div class="field-group">
+          <label for="regex-text">Test String</label>
+          <textarea id="regex-text" placeholder="Paste text to test against your regular expression..."></textarea>
+        </div>
+        <div class="field-group">
+          <label>Highlighted Matches</label>
+          <div id="regex-preview" class="preview-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. JWT Decoder -->
+    <section id="tab-jwt" class="tool-panel">
+      <div class="panel-header">
+        <h2>Client-Side JWT Decoder & Inspector</h2>
+        <div class="actions">
+          <button id="jwt-sample-btn" class="btn">Load Sample Token</button>
+          <button id="jwt-clear-btn" class="btn danger">Clear</button>
+        </div>
+      </div>
+      <div id="jwt-status" class="status-bar">Tokens are decoded locally in memory and never sent over the network.</div>
+      <div class="field-group">
+        <label for="jwt-input">Encoded JWT (Header.Payload.Signature)</label>
+        <textarea id="jwt-input" class="short-area" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+      </div>
+      <div class="grid-2">
+        <div class="field-group">
+          <label for="jwt-header">Decoded Header (Algorithm & Token Type)</label>
+          <textarea id="jwt-header" readonly></textarea>
+        </div>
+        <div class="field-group">
+          <label for="jwt-payload">Decoded Payload (Claims & Timestamps)</label>
+          <textarea id="jwt-payload" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Code & Text Diff Checker -->
+    <section id="tab-diff" class="tool-panel">
+      <div class="panel-header">
+        <h2>Side-by-Side Line Diff Checker</h2>
+        <div class="actions">
+          <button id="diff-compare-btn" class="btn primary">Compare Texts</button>
+          <button id="diff-clear-btn" class="btn danger">Clear</button>
+        </div>
+      </div>
+      <div id="diff-status" class="status-bar">Enter original and modified text to inspect line differences.</div>
+      <div class="grid-2">
+        <div class="field-group">
+          <label for="diff-old">Original Text</label>
+          <textarea id="diff-old" class="short-area" placeholder="Paste original snippet..."></textarea>
+        </div>
+        <div class="field-group">
+          <label for="diff-new">Modified Text</label>
+          <textarea id="diff-new" class="short-area" placeholder="Paste modified snippet..."></textarea>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Line-by-Line Diff Output</label>
+        <div id="diff-output" class="preview-box diff-container"></div>
+      </div>
+    </section>
+
+    <!-- 5. Encoding & Cryptographic Hash Suite -->
+    <section id="tab-crypto" class="tool-panel">
+      <div class="panel-header">
+        <h2>Encoding & Web Crypto Hash Suite</h2>
+        <div class="actions">
+          <button id="b64-encode-btn" class="btn primary">Base64 Encode</button>
+          <button id="b64-decode-btn" class="btn">Base64 Decode</button>
+          <button id="url-encode-btn" class="btn">URL Encode</button>
+          <button id="url-decode-btn" class="btn">URL Decode</button>
+        </div>
+      </div>
+      <div id="crypto-status" class="status-bar">Real-time SHA hashes powered by native browser Web Crypto API.</div>
+      <div class="grid-2">
+        <div class="field-group">
+          <label for="crypto-input">Input Text</label>
+          <textarea id="crypto-input" placeholder="Type or paste text to encode, decode, or hash..."></textarea>
+        </div>
+        <div class="field-group">
+          <label for="crypto-output">Encoded / Decoded Result</label>
+          <textarea id="crypto-output" readonly placeholder="Result appears here..."></textarea>
+        </div>
+      </div>
+      <div class="hash-grid">
+        <div class="hash-row">
+          <span class="badge">SHA-1</span>
+          <input type="text" id="hash-sha1" readonly placeholder="SHA-1 digest..." />
+        </div>
+        <div class="hash-row">
+          <span class="badge">SHA-256</span>
+          <input type="text" id="hash-sha256" readonly placeholder="SHA-256 digest..." />
+        </div>
+        <div class="hash-row">
+          <span class="badge">SHA-512</span>
+          <input type="text" id="hash-sha512" readonly placeholder="SHA-512 digest..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Cron Expression Parser -->
+    <section id="tab-cron" class="tool-panel">
+      <div class="panel-header">
+        <h2>Cron Expression Parser & Schedule Preview</h2>
+        <div class="actions">
+          <button class="btn cron-preset" data-cron="*/15 * * * *">Every 15m</button>
+          <button class="btn cron-preset" data-cron="0 * * * *">Hourly</button>
+          <button class="btn cron-preset" data-cron="0 0 * * *">Daily Midnight</button>
+          <button class="btn cron-preset" data-cron="0 9 * * 1-5">Weekdays 9 AM</button>
+        </div>
+      </div>
+      <div class="cron-input-wrapper">
+        <input type="text" id="cron-input" value="*/15 * * * *" aria-label="Cron Expression" />
+        <div class="cron-legend">
+          <span>Minute (0-59)</span>
+          <span>Hour (0-23)</span>
+          <span>Day/Month (1-31)</span>
+          <span>Month (1-12)</span>
+          <span>Day/Week (0-6)</span>
+        </div>
+      </div>
+      <div id="cron-description" class="status-bar success">Runs every 15 minutes.</div>
+      <div class="field-group">
+        <label>Next 5 Scheduled Execution Times (Local Time)</label>
+        <ul id="cron-next-runs" class="runs-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Released under the <strong>MIT License</strong> • Built for the open-source developer community.</p>
     </div>
+  </footer>
 
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-        <h3>مقارنة الفروقات بين النسخ (Prompt Version Diff)</h3>
-        <span id="snapshot-status" style="font-size:0.84rem;color:var(--muted);">احفظ نسخة أولى ثم عدّل النص لرؤية الفروقات فوراً</span>
-      </div>
-      <div id="diff-output" class="diff-box">لا توجد مقارنة نشطة بعد.</div>
-    </div>
-  </section>
-
-  <!-- الأداة 2: محول المنطق إلى مخطط تدفق تفاعلي -->
-  <section id="flow-engine" class="tool-section">
-    <div class="grid-2">
-      <div class="card">
-        <h3 style="margin-bottom:10px;">اكتب خطوات الخوارزمية (سطر لكل خطوة)</h3>
-        <p style="font-size:0.83rem;color:var(--muted);margin-bottom:8px;">
-          استخدم <code>?</code> في نهاية السطر لتحويل العقدة إلى شرط قرار (Decision)، أو اكتب الخطوات المتسلسلة مباشرة:
-        </p>
-        <textarea id="flow-input" rows="10">بداية التشغيل
-استقبال مدخلات المستخدم
-هل البيانات صالحة؟
-معالجة البيانات وحفظها
-إرسال إشعار نجاح
-نهاية العملية</textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn" onclick="parseAndDrawFlow()">توليد المخطط</button>
-          <button class="btn btn-secondary" onclick="exportFlowJSON()">تصدير JSON</button>
-          <button class="btn btn-secondary" onclick="exportFlowPNG()">تصدير صورة PNG</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h3>لوحة المخطط التفاعلية (اسحب العُقد لتحريكها)</h3>
-          <span style="font-size:0.8rem;color:var(--muted);">Interactive Canvas</span>
-        </div>
-        <canvas id="flowchart-canvas" width="540" height="460"></canvas>
-      </div>
-    </div>
-  </section>
-</div>
-
-<script>
-  function switchTool(id, btn) {
-    document.querySelectorAll('.tool-section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    btn.classList.add('active');
-    if (id === 'flow-engine' && flowNodes.length === 0) parseAndDrawFlow();
-  }
-
-  // --- منطق الأداة 1: مختبر هندسة الأوامر ---
-  let baseSnapshot = '';
-
-  function buildPrompt() {
-    const role = document.getElementById('p-role').value.trim();
-    const task = document.getElementById('p-task').value.trim();
-    const constraints = document.getElementById('p-constraints').value.trim();
-
-    const parts = [];
-    if (role) parts.push(`### Role:\n${role}`);
-    if (task) parts.push(`### Task:\n${task}`);
-    if (constraints) parts.push(`### Constraints:\n${constraints}`);
-
-    const finalStr = parts.join('\n\n');
-    document.getElementById('p-output').value = finalStr;
-
-    const chars = finalStr.length;
-    const words = finalStr ? finalStr.split(/\s+/).length : 0;
-    const estTokens = Math.ceil(chars / 3.6);
-    const estCost = ((estTokens / 1000000) * 3.0).toFixed(5);
-
-    document.getElementById('stat-chars').textContent = chars;
-    document.getElementById('stat-words').textContent = words;
-    document.getElementById('stat-tokens').textContent = estTokens;
-    document.getElementById('stat-cost').textContent = `$${estCost}`;
-
-    if (baseSnapshot) renderDiff(baseSnapshot, finalStr);
-  }
-
-  function savePromptSnapshot() {
-    baseSnapshot = document.getElementById('p-output').value;
-    document.getElementById('snapshot-status').textContent = `تم حفظ النسخة المرجعية (${new Date().toLocaleTimeString()})`;
-    renderDiff(baseSnapshot, baseSnapshot);
-  }
-
-  function renderDiff(oldText, newText) {
-    const oldLines = oldText.split('\n');
-    const newLines = newText.split('\n');
-    const maxLen = Math.max(oldLines.length, newLines.length);
-    let html = '';
-
-    for (let i = 0; i < maxLen; i++) {
-      const o = oldLines[i];
-      const n = newLines[i];
-      if (o === n && o !== undefined) {
-        html += `<span class="diff-same">  ${escapeHtml(o)}</span>`;
-      } else {
-        if (o !== undefined) html += `<span class="diff-del">- ${escapeHtml(o)}</span>`;
-        if (n !== undefined) html += `<span class="diff-add">+ ${escapeHtml(n)}</span>`;
-      }
-    }
-    document.getElementById('diff-output').innerHTML = html || 'لا توجد فروقات.';
-  }
-
-  function copyFinalPrompt() {
-    const out = document.getElementById('p-output');
-    out.select();
-    navigator.clipboard.writeText(out.value);
-  }
-
-  function escapeHtml(str) {
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-
-  // --- منطق الأداة 2: محول المنطق إلى مخطط تدفق ---
-  let flowNodes = [];
-  let draggingNode = null;
-  let dragOffset = { x: 0, y: 0 };
-
-  function parseAndDrawFlow() {
-    const lines = document.getElementById('flow-input').value
-      .split('\n')
-      .map(l => l.trim())
-      .filter(Boolean);
-
-    const canvas = document.getElementById('flowchart-canvas');
-    const startX = canvas.width / 2;
-
-    flowNodes = lines.map((label, idx) => ({
-      id: idx + 1,
-      label,
-      isDecision: label.endsWith('؟') || label.endsWith('?'),
-      x: startX,
-      y: 55 + idx * 72,
-      w: 210,
-      h: 42
-    }));
-
-    drawFlowCanvas();
-  }
-
-  function drawFlowCanvas() {
-    const canvas = document.getElementById('flowchart-canvas');
-    const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // رسم الشبكة الخلفية
-    ctx.strokeStyle = '#161b22';
-    ctx.lineWidth = 1;
-    for (let gx = 0; gx < canvas.width; gx += 25) {
-      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
-    }
-    for (let gy = 0; gy < canvas.height; gy += 25) {
-      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
-    }
-
-    // رسم الأسهم الرابطة
-    for (let i = 0; i < flowNodes.length - 1; i++) {
-      const a = flowNodes[i];
-      const b = flowNodes[i + 1];
-      ctx.strokeStyle = '#58a6ff';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y + a.h / 2);
-      ctx.lineTo(b.x, b.y - b.h / 2);
-      ctx.stroke();
-
-      // رأس السهم
-      ctx.fillStyle = '#58a6ff';
-      ctx.beginPath();
-      ctx.moveTo(b.x, b.y - b.h / 2);
-      ctx.lineTo(b.x - 5, b.y - b.h / 2 - 8);
-      ctx.lineTo(b.x + 5, b.y - b.h / 2 - 8);
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    // رسم العُقد
-    flowNodes.forEach(node => {
-      ctx.save();
-      if (node.isDecision) {
-        ctx.fillStyle = '#1f2937';
-        ctx.strokeStyle = '#d29922';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(node.x, node.y - 26);
-        ctx.lineTo(node.x + 115, node.y);
-        ctx.lineTo(node.x, node.y + 26);
-        ctx.lineTo(node.x - 115, node.y);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = '#161b22';
-        ctx.strokeStyle = '#2ea043';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(node.x - node.w / 2, node.y - node.h / 2, node.w, node.h, 8);
-        ctx.fill();
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = '#e6edf3';
-      ctx.font = 'bold 13px system-ui';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(node.label.slice(0, 28), node.x, node.y);
-      ctx.restore();
-    });
-  }
-
-  const fCanvas = document.getElementById('flowchart-canvas');
-  fCanvas.addEventListener('mousedown', e => {
-    const rect = fCanvas.getBoundingClientRect();
-    const mx = ((e.clientX - rect.left) / rect.width) * fCanvas.width;
-    const my = ((e.clientY - rect.top) / rect.height) * fCanvas.height;
-    draggingNode = flowNodes.find(n => Math.abs(n.x - mx) < n.w / 2 && Math.abs(n.y - my) < n.h / 2);
-    if (draggingNode) {
-      dragOffset.x = mx - draggingNode.x;
-      dragOffset.y = my - draggingNode.y;
-    }
-  });
-
-  fCanvas.addEventListener('mousemove', e => {
-    if (!draggingNode) return;
-    const rect = fCanvas.getBoundingClientRect();
-    const mx = ((e.clientX - rect.left) / rect.width) * fCanvas.width;
-    const my = ((e.clientY - rect.top) / rect.height) * fCanvas.height;
-    draggingNode.x = mx - dragOffset.x;
-    draggingNode.y = my - dragOffset.y;
-    drawFlowCanvas();
-  });
-
-  window.addEventListener('mouseup', () => { draggingNode = null; });
-
-  function exportFlowJSON() {
-    const blob = new Blob([JSON.stringify(flowNodes, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'flowchart-logic.json';
-    a.click();
-  }
-
-  function exportFlowPNG() {
-    const a = document.createElement('a');
-    a.href = fCanvas.toDataURL('image/png');
-    a.download = 'flowchart-diagram.png';
-    a.click();
-  }
-</script>
+  <script src="app.js"></script>
 </body>
 </html>
