@@ -1,143 +1,341 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Urban Broccoli | Web Utilities</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <title>Urban Broccoli | Dev & AI Engineering Suite</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2ea043;
+      --accent-hover: #3fb950;
+      --blue: #58a6ff;
+      --add-bg: rgba(46, 160, 67, 0.18);
+      --del-bg: rgba(248, 81, 73, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; line-height: 1.6; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 1.5rem; color: var(--accent-hover); }
+    .tabs { display: flex; gap: 10px; }
+    .tab-btn { background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tool-section { display: none; }
+    .tool-section.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    textarea, input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.92rem; margin-bottom: 12px; }
+    textarea:focus, input:focus { outline: none; border-color: var(--blue); }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary { background: #21262d; border: 1px solid var(--border); color: var(--text); }
+    .stats-bar { display: flex; gap: 16px; flex-wrap: wrap; background: var(--bg); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.88rem; margin-bottom: 12px; }
+    .diff-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-family: monospace; white-space: pre-wrap; max-height: 260px; overflow-y: auto; direction: ltr; text-align: left; }
+    .diff-add { background: var(--add-bg); color: #7ee787; display: block; padding: 2px 6px; }
+    .diff-del { background: var(--del-bg); color: #ffa198; display: block; padding: 2px 6px; }
+    .diff-same { color: var(--muted); display: block; padding: 2px 6px; }
+    #flowchart-canvas { width: 100%; height: 460px; background: #090c10; border: 1px solid var(--border); border-radius: 10px; cursor: grab; display: block; }
+  </style>
 </head>
 <body>
-  <div class="bg-glow"></div>
-
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo-badge">UB</div>
-      <div>
-        <h1 data-i18n="siteTitle">Urban Broccoli</h1>
-        <p data-i18n="siteSubtitle">Fast, private, open-source utilities for developers &amp; writers</p>
-      </div>
+<div class="container">
+  <header>
+    <div>
+      <h1>Urban Broccoli — مختبر أدوات الذكاء الاصطناعي والهندسة</h1>
+      <p style="color:var(--muted);font-size:0.88rem;">أدوات تفاعلية لهندسة الأوامر وتوليد المخططات المنطقية</p>
     </div>
-    <button id="lang-toggle" class="lang-btn" aria-label="Switch Language">العربية</button>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTool('prompt-lab', this)">1. مختبر هندسة الأوامر</button>
+      <button class="tab-btn" onclick="switchTool('flow-engine', this)">2. محول المنطق لمخططات</button>
+    </div>
   </header>
 
-  <nav class="quick-nav">
-    <a href="#tool-story" data-i18n="navStory">Story Analyzer</a>
-    <a href="#tool-qr" data-i18n="navQr">QR Generator</a>
-    <a href="#tool-token" data-i18n="navToken">Claude Tokens</a>
-    <a href="#tool-json" data-i18n="navJson">JSON Formatter</a>
-    <a href="#tool-pass" data-i18n="navPass">Password Gen</a>
-  </nav>
-
-  <main class="grid-container">
-    <!-- Tool 1: Story & Text Analyzer -->
-    <section id="tool-story" class="card">
-      <div class="card-header">
-        <span class="tag" data-i18n="tagWriting">Writing</span>
-        <h2 data-i18n="storyTitle">Story &amp; Text Analyzer</h2>
-      </div>
-      <textarea id="story-input" rows="5" data-i18n-placeholder="storyPlaceholder" placeholder="Paste your story chapter, article, or notes here..."></textarea>
-      <div class="stats-grid cols-3">
-        <div class="stat-box">
-          <span class="stat-label" data-i18n="wordsLabel">Words</span>
-          <strong id="story-words">0</strong>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label" data-i18n="parasLabel">Paragraphs</span>
-          <strong id="story-paras">0</strong>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label" data-i18n="readTimeLabel">Read Time</span>
-          <strong id="story-time">0 min</strong>
+  <!-- الأداة 1: مختبر هندسة الأوامر وحساب التوكنز ومقارنة النسخ -->
+  <section id="prompt-lab" class="tool-section active">
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:12px;">بناء الأمر (Structured Prompt)</h3>
+        <label>الدور (System Role)</label>
+        <input type="text" id="p-role" placeholder="مثال: مهندس برمجيات خبير في تحسين الأداء..." oninput="buildPrompt()" />
+        <label>المهمة والسياق (Task & Context)</label>
+        <textarea id="p-task" rows="4" placeholder="اكتب تفاصيل المطلوب بدقة..." oninput="buildPrompt()"></textarea>
+        <label>القيود وصيغة المخرج (Constraints & Output Format)</label>
+        <textarea id="p-constraints" rows="3" placeholder="مثال: أجب بصيغة JSON فقط بدون مقدمات..." oninput="buildPrompt()"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="savePromptSnapshot()">حفظ نسخة للمقارنة (Snapshot)</button>
+          <button class="btn btn-secondary" onclick="copyFinalPrompt()">نسخ الأمر النهائي</button>
         </div>
       </div>
-      <div class="actions">
-        <button id="copy-story" class="btn primary" data-i18n="copyBtn">Copy Clean Text</button>
-        <button id="clear-story" class="btn secondary" data-i18n="clearBtn">Clear</button>
-      </div>
-    </section>
 
-    <!-- Tool 2: QR Code Generator -->
-    <section id="tool-qr" class="card">
-      <div class="card-header">
-        <span class="tag" data-i18n="tagUtility">Utility</span>
-        <h2 data-i18n="qrTitle">Instant QR Code Generator</h2>
+      <div class="card">
+        <h3 style="margin-bottom:12px;">المعاينة الحية وتحليل التوكنز (Live Telemetry)</h3>
+        <div class="stats-bar">
+          <span>الأحرف: <strong id="stat-chars">0</strong></span>
+          <span>الكلمات: <strong id="stat-words">0</strong></span>
+          <span>التوكنز التقديرية: <strong id="stat-tokens" style="color:var(--blue);">0</strong></span>
+          <span>التكلفة التقديرية: <strong id="stat-cost" style="color:var(--accent-hover);">$0.0000</strong></span>
+        </div>
+        <label>الأمر المجمّع النهائي:</label>
+        <textarea id="p-output" rows="9" readonly></textarea>
       </div>
-      <div class="input-row">
-        <input type="text" id="qr-input" data-i18n-placeholder="qrPlaceholder" placeholder="Enter URL or text..." />
-        <button id="generate-qr" class="btn primary" data-i18n="generateQrBtn">Generate</button>
-      </div>
-      <div id="qr-result" class="qr-box hidden">
-        <img id="qr-image" alt="Generated QR Code" />
-        <a id="download-qr" download="qrcode.png" class="download-link" data-i18n="downloadQrBtn">Download QR Image</a>
-      </div>
-    </section>
+    </div>
 
-    <!-- Tool 3: LLM Token & Cost Estimator -->
-    <section id="tool-token" class="card">
-      <div class="card-header">
-        <span class="tag" data-i18n="tagAi">AI &amp; LLM</span>
-        <h2 data-i18n="tokenTitle">LLM Token &amp; Claude Cost Estimator</h2>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+        <h3>مقارنة الفروقات بين النسخ (Prompt Version Diff)</h3>
+        <span id="snapshot-status" style="font-size:0.84rem;color:var(--muted);">احفظ نسخة أولى ثم عدّل النص لرؤية الفروقات فوراً</span>
       </div>
-      <textarea id="token-input" rows="4" data-i18n-placeholder="tokenPlaceholder" placeholder="Paste your prompt or text to estimate tokens & Claude cost..."></textarea>
-      <div class="stats-grid cols-2">
-        <div class="stat-box">
-          <span class="stat-label" data-i18n="charsLabel">Characters</span>
-          <strong id="char-count">0</strong>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label" data-i18n="wordsLabel">Words</span>
-          <strong id="word-count">0</strong>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label" data-i18n="tokensLabel">Est. Tokens</span>
-          <strong id="token-count">0</strong>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label" data-i18n="costLabel">Sonnet Cost</span>
-          <strong>$<span id="sonnet-cost">0.00000</span></strong>
+      <div id="diff-output" class="diff-box">لا توجد مقارنة نشطة بعد.</div>
+    </div>
+  </section>
+
+  <!-- الأداة 2: محول المنطق إلى مخطط تدفق تفاعلي -->
+  <section id="flow-engine" class="tool-section">
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:10px;">اكتب خطوات الخوارزمية (سطر لكل خطوة)</h3>
+        <p style="font-size:0.83rem;color:var(--muted);margin-bottom:8px;">
+          استخدم <code>?</code> في نهاية السطر لتحويل العقدة إلى شرط قرار (Decision)، أو اكتب الخطوات المتسلسلة مباشرة:
+        </p>
+        <textarea id="flow-input" rows="10">بداية التشغيل
+استقبال مدخلات المستخدم
+هل البيانات صالحة؟
+معالجة البيانات وحفظها
+إرسال إشعار نجاح
+نهاية العملية</textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="parseAndDrawFlow()">توليد المخطط</button>
+          <button class="btn btn-secondary" onclick="exportFlowJSON()">تصدير JSON</button>
+          <button class="btn btn-secondary" onclick="exportFlowPNG()">تصدير صورة PNG</button>
         </div>
       </div>
-    </section>
 
-    <!-- Tool 4: JSON Formatter -->
-    <section id="tool-json" class="card">
-      <div class="card-header">
-        <span class="tag" data-i18n="tagDev">Developer</span>
-        <h2 data-i18n="jsonTitle">JSON Formatter &amp; Validator</h2>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3>لوحة المخطط التفاعلية (اسحب العُقد لتحريكها)</h3>
+          <span style="font-size:0.8rem;color:var(--muted);">Interactive Canvas</span>
+        </div>
+        <canvas id="flowchart-canvas" width="540" height="460"></canvas>
       </div>
-      <textarea id="json-input" rows="5" data-i18n-placeholder="jsonPlaceholder" placeholder='Paste raw JSON here, e.g. {"name":"Mazen","status":"active"}'></textarea>
-      <div class="actions">
-        <button id="format-json" class="btn primary" data-i18n="formatBtn">Format JSON</button>
-        <button id="minify-json" class="btn secondary" data-i18n="minifyBtn">Minify</button>
-      </div>
-      <p id="json-status" class="status"></p>
-    </section>
+    </div>
+  </section>
+</div>
 
-    <!-- Tool 5: Password Generator -->
-    <section id="tool-pass" class="card full-span">
-      <div class="card-header">
-        <span class="tag" data-i18n="tagSecurity">Security</span>
-        <h2 data-i18n="passTitle">Secure Password Generator</h2>
-      </div>
-      <div class="input-row">
-        <input type="text" id="password-output" readonly />
-        <button id="copy-pass" class="btn secondary" data-i18n="copyShortBtn">Copy</button>
-        <button id="generate-pass" class="btn primary" data-i18n="generatePassBtn">New</button>
-      </div>
-      <label class="range-label">
-        <span data-i18n="lengthLabel">Password Length:</span> <strong id="length-val">16</strong>
-        <input type="range" id="pass-length" min="8" max="32" value="16" />
-      </label>
-    </section>
-  </main>
+<script>
+  function switchTool(id, btn) {
+    document.querySelectorAll('.tool-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    if (id === 'flow-engine' && flowNodes.length === 0) parseAndDrawFlow();
+  }
 
-  <footer>
-    <p data-i18n="footerText">Open Source under MIT License • 100% Client-Side Privacy</p>
-  </footer>
+  // --- منطق الأداة 1: مختبر هندسة الأوامر ---
+  let baseSnapshot = '';
 
-  <script src="app.js"></script>
+  function buildPrompt() {
+    const role = document.getElementById('p-role').value.trim();
+    const task = document.getElementById('p-task').value.trim();
+    const constraints = document.getElementById('p-constraints').value.trim();
+
+    const parts = [];
+    if (role) parts.push(`### Role:\n${role}`);
+    if (task) parts.push(`### Task:\n${task}`);
+    if (constraints) parts.push(`### Constraints:\n${constraints}`);
+
+    const finalStr = parts.join('\n\n');
+    document.getElementById('p-output').value = finalStr;
+
+    const chars = finalStr.length;
+    const words = finalStr ? finalStr.split(/\s+/).length : 0;
+    const estTokens = Math.ceil(chars / 3.6);
+    const estCost = ((estTokens / 1000000) * 3.0).toFixed(5);
+
+    document.getElementById('stat-chars').textContent = chars;
+    document.getElementById('stat-words').textContent = words;
+    document.getElementById('stat-tokens').textContent = estTokens;
+    document.getElementById('stat-cost').textContent = `$${estCost}`;
+
+    if (baseSnapshot) renderDiff(baseSnapshot, finalStr);
+  }
+
+  function savePromptSnapshot() {
+    baseSnapshot = document.getElementById('p-output').value;
+    document.getElementById('snapshot-status').textContent = `تم حفظ النسخة المرجعية (${new Date().toLocaleTimeString()})`;
+    renderDiff(baseSnapshot, baseSnapshot);
+  }
+
+  function renderDiff(oldText, newText) {
+    const oldLines = oldText.split('\n');
+    const newLines = newText.split('\n');
+    const maxLen = Math.max(oldLines.length, newLines.length);
+    let html = '';
+
+    for (let i = 0; i < maxLen; i++) {
+      const o = oldLines[i];
+      const n = newLines[i];
+      if (o === n && o !== undefined) {
+        html += `<span class="diff-same">  ${escapeHtml(o)}</span>`;
+      } else {
+        if (o !== undefined) html += `<span class="diff-del">- ${escapeHtml(o)}</span>`;
+        if (n !== undefined) html += `<span class="diff-add">+ ${escapeHtml(n)}</span>`;
+      }
+    }
+    document.getElementById('diff-output').innerHTML = html || 'لا توجد فروقات.';
+  }
+
+  function copyFinalPrompt() {
+    const out = document.getElementById('p-output');
+    out.select();
+    navigator.clipboard.writeText(out.value);
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // --- منطق الأداة 2: محول المنطق إلى مخطط تدفق ---
+  let flowNodes = [];
+  let draggingNode = null;
+  let dragOffset = { x: 0, y: 0 };
+
+  function parseAndDrawFlow() {
+    const lines = document.getElementById('flow-input').value
+      .split('\n')
+      .map(l => l.trim())
+      .filter(Boolean);
+
+    const canvas = document.getElementById('flowchart-canvas');
+    const startX = canvas.width / 2;
+
+    flowNodes = lines.map((label, idx) => ({
+      id: idx + 1,
+      label,
+      isDecision: label.endsWith('؟') || label.endsWith('?'),
+      x: startX,
+      y: 55 + idx * 72,
+      w: 210,
+      h: 42
+    }));
+
+    drawFlowCanvas();
+  }
+
+  function drawFlowCanvas() {
+    const canvas = document.getElementById('flowchart-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // رسم الشبكة الخلفية
+    ctx.strokeStyle = '#161b22';
+    ctx.lineWidth = 1;
+    for (let gx = 0; gx < canvas.width; gx += 25) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
+    }
+    for (let gy = 0; gy < canvas.height; gy += 25) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
+    }
+
+    // رسم الأسهم الرابطة
+    for (let i = 0; i < flowNodes.length - 1; i++) {
+      const a = flowNodes[i];
+      const b = flowNodes[i + 1];
+      ctx.strokeStyle = '#58a6ff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y + a.h / 2);
+      ctx.lineTo(b.x, b.y - b.h / 2);
+      ctx.stroke();
+
+      // رأس السهم
+      ctx.fillStyle = '#58a6ff';
+      ctx.beginPath();
+      ctx.moveTo(b.x, b.y - b.h / 2);
+      ctx.lineTo(b.x - 5, b.y - b.h / 2 - 8);
+      ctx.lineTo(b.x + 5, b.y - b.h / 2 - 8);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // رسم العُقد
+    flowNodes.forEach(node => {
+      ctx.save();
+      if (node.isDecision) {
+        ctx.fillStyle = '#1f2937';
+        ctx.strokeStyle = '#d29922';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(node.x, node.y - 26);
+        ctx.lineTo(node.x + 115, node.y);
+        ctx.lineTo(node.x, node.y + 26);
+        ctx.lineTo(node.x - 115, node.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#161b22';
+        ctx.strokeStyle = '#2ea043';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(node.x - node.w / 2, node.y - node.h / 2, node.w, node.h, 8);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#e6edf3';
+      ctx.font = 'bold 13px system-ui';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(node.label.slice(0, 28), node.x, node.y);
+      ctx.restore();
+    });
+  }
+
+  const fCanvas = document.getElementById('flowchart-canvas');
+  fCanvas.addEventListener('mousedown', e => {
+    const rect = fCanvas.getBoundingClientRect();
+    const mx = ((e.clientX - rect.left) / rect.width) * fCanvas.width;
+    const my = ((e.clientY - rect.top) / rect.height) * fCanvas.height;
+    draggingNode = flowNodes.find(n => Math.abs(n.x - mx) < n.w / 2 && Math.abs(n.y - my) < n.h / 2);
+    if (draggingNode) {
+      dragOffset.x = mx - draggingNode.x;
+      dragOffset.y = my - draggingNode.y;
+    }
+  });
+
+  fCanvas.addEventListener('mousemove', e => {
+    if (!draggingNode) return;
+    const rect = fCanvas.getBoundingClientRect();
+    const mx = ((e.clientX - rect.left) / rect.width) * fCanvas.width;
+    const my = ((e.clientY - rect.top) / rect.height) * fCanvas.height;
+    draggingNode.x = mx - dragOffset.x;
+    draggingNode.y = my - dragOffset.y;
+    drawFlowCanvas();
+  });
+
+  window.addEventListener('mouseup', () => { draggingNode = null; });
+
+  function exportFlowJSON() {
+    const blob = new Blob([JSON.stringify(flowNodes, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'flowchart-logic.json';
+    a.click();
+  }
+
+  function exportFlowPNG() {
+    const a = document.createElement('a');
+    a.href = fCanvas.toDataURL('image/png');
+    a.download = 'flowchart-diagram.png';
+    a.click();
+  }
+</script>
 </body>
 </html>
